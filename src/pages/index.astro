@@ -7,7 +7,7 @@ const products = [
   {name: 'Skeptic.bot', url: 'https://skeptic.bot/', description: 'Search conspiracy and alternative podcasts, ask questions, and find the episodes behind the answers.', source: 'https://github.com/optimumBA/skeptic_bot'},
 ];
 const tools = [
-  {'name': 'elixir.menu', 'url': 'https://elixir.menu/', 'description': 'A guide to choosing tools for Elixir applications.'},
+  {name: 'Kogen Works', url: 'https://github.com/KogenWorks', description: 'Coding-agent tools and stack guides.'},
   {name: 'Why Elixir?', url: 'https://whyelixir.dev/', description: 'An introduction to Elixir and why we use it.'},
   {name: 'OptimumCredo', url: 'https://github.com/optimumBA/optimum_credo', description: 'Custom Credo checks for Elixir projects.'},
   {name: 'GitHub Workflows Generator', url: 'https://github.com/optimumBA/github_workflows_generator', description: 'Define GitHub Actions workflows in Elixir and generate the YAML.'},
@@ -41,7 +41,6 @@ const archives = [
 </section>
 <section class="work-section" id="work"><div class="wrap"><div class="section-heading"><p class="eyebrow">Our products</p><h2>Software we build.</h2></div>
 <div class="work-grid"><div class="work-intro"><p>Software we've built, alongside the work we do with clients.</p></div><div class="work-list">
-<article class="work-item featured"><a class="product-title" href="https://kogen.dev/"><div class="item-top"><h3>Kogen</h3><span aria-hidden="true">↗</span></div></a><p class="kogen-line">Shape the feature. Leave the build to Kogen.</p><p>You decide how a feature should work. Kogen implements it, runs the checks, gets an independent review and commits the result.</p><div class="product-links"><a class="text-link" href="https://kogen.dev/">Explore Kogen</a><a class="text-link" href="https://bench.kogen.dev/">Experiments and results</a></div></article>
 {products.map(product => <article class="work-item"><a class="product-title" href={product.url}><div class="item-top"><h3>{product.name}</h3><span aria-hidden="true">↗</span></div></a><p>{product.description}</p><div class="product-links">{!product.retired && <a class="text-link" href={product.url}>Visit {product.name}</a>}{product.source && <a class="text-link" href={product.source}>View source</a>}</div></article>)}
 </div></div>
 <div class="tools-section" id="tools"><div class="minor-heading"><h2>Tools and resources</h2><p>Useful pieces of our work, shared with the Elixir community.</p></div><div class="tools-list">{tools.map(tool => <a class="tool-item" href={tool.url}><div class="item-top"><h3>{tool.name}</h3><span aria-hidden="true">↗</span></div><p>{tool.description}</p></a>)}</div></div>
