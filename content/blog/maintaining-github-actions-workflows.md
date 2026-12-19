@@ -146,8 +146,8 @@ end</pre>
 <div>You might also want to read <a href="https://hexdocs.pm/github_workflows_generator" target="_blank">the documentation</a> or check out <a href="https://github.com/optimumBA/github_workflows_generator" target="_blank">the source code</a>.</div>
 <div>&nbsp;</div>
 <h1>Elixir DevOps series</h1>
-<div>In our workflows, you may notice some new ideas not seen elsewhere, so be sure to look out for more posts on our blog in a new series where we'll unpack our unique DevOps practices. If you have any questions, you can contact us at <a href="mailto:blog@optimum.ba">blog@optimum.ba</a>.</div>
+<div>In our workflows, you may notice some new ideas not seen elsewhere, so be sure to look out for more posts on our blog in a new series where we'll unpack our unique DevOps practices. If you have any questions, you can contact us at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>.</div>
 <div>&nbsp;</div>
-<div>If our approach to software development resonates with you and you're ready to kickstart your project, drop us an email at <a href="mailto:projects@optimum.ba">projects@optimum.ba</a>. Share your project requirements and budget, and we'll promptly conduct a review. We'll then schedule a call to dive deeper into your needs. Let's bring your vision to life!</div>
+<div>If our approach to software development resonates with you and you're ready to kickstart your project, drop us an email at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>. Share your project requirements and budget, and we'll promptly conduct a review. We'll then schedule a call to dive deeper into your needs. Let's bring your vision to life!</div>
 <div>&nbsp;</div>
 <div><i>This was the first post from our <a href="/blog/elixir-devops-series">Elixir DevOps series</a>.</i></div>

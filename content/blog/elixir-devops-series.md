@@ -26,4 +26,4 @@ draft: false
 <div>&nbsp;</div>
 <div>The list is not final and we might add more posts in the future.</div>
 <div>&nbsp;</div>
-<div>Is there some topic that you'd like us to cover in this series? Feel free to reach us at <a href="mailto:blog@optimum.ba">blog@optimum.ba</a>.</div>
+<div>Is there some topic that you'd like us to cover in this series? Feel free to reach us at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>.</div>

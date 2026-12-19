@@ -226,6 +226,6 @@ end</pre>
 <h1>Need help?</h1>
 <div>You're probably reading this because you're just starting to build your CI pipeline, or maybe you're looking for ways to make the existing one better. In any case, we're confident we can find ways to improve your overall development experience.</div>
 <div>&nbsp;</div>
-<div>Whether you're just testing out your idea with a proof-of-concept (PoC), building a minimum viable product (MVP), or want us to extend and refactor your app that's already serving your customers, I'm sure we can help you out. You can reach us at <a href="mailto:projects@optimum.ba">projects@optimum.ba</a>.</div>
+<div>Whether you're just testing out your idea with a proof-of-concept (PoC), building a minimum viable product (MVP), or want us to extend and refactor your app that's already serving your customers, I'm sure we can help you out. You can reach us at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>.</div>
 <div>&nbsp;</div>
 <div><i>This was a post from our <a href="/blog/elixir-devops-series">Elixir DevOps series</a>.</i></div>
