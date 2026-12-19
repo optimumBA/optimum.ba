@@ -2,7 +2,7 @@
   "origin": "https://optimum.ba",
   "name": "Optimum Tech",
   "description": "Software development and product consulting. Elixir and Phoenix development, faster development feedback, and coding-agent workflows.",
-  "contact": "consulting@optimum.ba",
+  "contact": "almir@optimum.ba",
   "siteType": "business",
   "about": [
     "Optimum Tech helps businesses decide what to build, develop the software, and put it to work. Clients work with Almir Sarajčić, who uses coding agents and takes responsibility for technical decisions, verification and the final result.",
@@ -28,7 +28,7 @@
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "consulting",
-      "email": "consulting@optimum.ba"
+      "email": "almir@optimum.ba"
     },
     "sameAs": [
       "https://github.com/optimumBA",

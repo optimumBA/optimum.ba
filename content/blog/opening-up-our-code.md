@@ -40,6 +40,6 @@ If you’re opening an existing repository, include old branches and pull reques
 
 ## What I’m working on
 
-Optimum Tech, LLC continues operating after the staffed Optimum BH agency ended in January 2026. I’m working on our products and am available for Elixir and Phoenix consulting, particularly helping teams improve how they use AI to build and maintain their applications. You can reach me at [consulting@optimum.ba](mailto:consulting@optimum.ba).
+Optimum Tech, LLC continues operating after the staffed Optimum BH agency ended in January 2026. I’m working on our products and am available for Elixir and Phoenix consulting, particularly helping teams improve how they use AI to build and maintain their applications. You can reach me at [almir@optimum.ba](mailto:almir@optimum.ba).
 
 I’ll be publishing future posts on [ElixirDrops](https://elixirdrops.net) and [Kogen.dev](https://kogen.dev). This blog will remain available as an archive.
