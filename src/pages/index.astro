@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import {posts} from '../lib/content.js';
 const products = [
-  {name: 'Combobulate', url: 'https://combobulate.dev/', retired: true, description: 'Earlier product work on building and publishing static websites and Vite apps through Telegram. The former hosted service is retired.'},
+  {name: 'Combobulate', description: 'Earlier product work on building and publishing static websites and Vite apps through Telegram. The former hosted service is retired.'},
   {name: 'ElixirDrops', url: 'https://elixirdrops.net/', description: 'A platform for publishing and discovering practical Elixir and Phoenix tips.', source: 'https://github.com/optimumBA/elixir_drops'},
-  {name: 'Skeptic.bot', url: 'https://skeptic.bot/', description: 'Search conspiracy and alternative podcasts, ask questions, and find the episodes behind the answers.', source: 'https://github.com/optimumBA/skeptic_bot'},
+  {name: 'Skeptic.bot', description: 'Search conspiracy and alternative podcasts, ask questions, and find the episodes behind the answers.', source: 'https://github.com/optimumBA/skeptic_bot'},
 ];
 const tools = [
   {name: 'Kogen Works', url: 'https://github.com/KogenWorks', description: 'Coding-agent tools and stack guides.'},
@@ -41,7 +41,7 @@ const archives = [
 </section>
 <section class="work-section" id="work"><div class="wrap"><div class="section-heading"><p class="eyebrow">Our products</p><h2>Software we build.</h2></div>
 <div class="work-grid"><div class="work-intro"><p>Software we've built, alongside the work we do with clients.</p></div><div class="work-list">
-{products.map(product => <article class="work-item"><a class="product-title" href={product.url}><div class="item-top"><h3>{product.name}</h3><span aria-hidden="true">↗</span></div></a><p>{product.description}</p><div class="product-links">{!product.retired && <a class="text-link" href={product.url}>Visit {product.name}</a>}{product.source && <a class="text-link" href={product.source}>View source</a>}</div></article>)}
+{products.map(product => <article class="work-item">{product.url ? <a class="product-title" href={product.url}><div class="item-top"><h3>{product.name}</h3><span aria-hidden="true">↗</span></div></a> : <div class="item-top"><h3>{product.name}</h3></div>}<p>{product.description}</p><div class="product-links">{product.url && <a class="text-link" href={product.url}>Visit {product.name}</a>}{product.source && <a class="text-link" href={product.source}>View source</a>}</div></article>)}
 </div></div>
 <div class="tools-section" id="tools"><div class="minor-heading"><h2>Tools and resources</h2><p>Useful pieces of our work, shared with the Elixir community.</p></div><div class="tools-list">{tools.map(tool => <a class="tool-item" href={tool.url}><div class="item-top"><h3>{tool.name}</h3><span aria-hidden="true">↗</span></div><p>{tool.description}</p></a>)}</div></div>
 <div class="project-archive" id="archive"><div class="minor-heading"><h2>Archived projects</h2><p>Earlier projects, preserved as public code archives. They are no longer maintained.</p></div><ul>{archives.map(project => <li><a href={`https://github.com/optimumBA/${project.repo}`}><span>{project.name}</span><span aria-hidden="true">↗</span></a><p>{project.description}</p></li>)}</ul></div>
