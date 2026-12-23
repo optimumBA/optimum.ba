@@ -1,13 +1,18 @@
 ---
 import {imageAttributes, articleImages} from '../../lib/images.js';
+import site from '../../../agent-site.json';
 import Base from '../../layouts/Base.astro';
 import {posts} from '../../lib/content.js';
 export function getStaticPaths() { return posts.map(post => ({params: {slug: post.slug}, props: {post}})); }
 const {post} = Astro.props;
 const hero = post.image ? await imageAttributes(post.image, '(min-width: 1000px) 900px, 100vw') : null;
 const article = await articleImages(post.html);
+const posting = {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date.toISOString(), mainEntityOfPage: post.url,
+  author: {'@type': 'Person', name: post.author, ...(post.author === 'Almir Sarajčić' && {'@id': 'https://almirsarajcic.com/#person'})},
+  publisher: {'@type': 'Organization', '@id': site.organization['@id'], name: site.organization.legalName, url: site.organization.url}};
 ---
 <Base title={post.title} image={post.image} description={post.description || post.searchDescription}>
+<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(posting).replace(/</g, '\\u003c')} />
 <article class="wrap article"><header class="article-heading"><a class="text-link" href="/blog/">← All articles</a><p class="eyebrow">From the Optimum BH archive</p><h1>{post.title}</h1><div class="article-meta"><span>{post.author}{post.role && ` · ${post.role}`}</span><span><time datetime={post.date.toISOString()}>{post.cardDate}</time> · {post.reading_time} min read</span></div></header>
 {hero && <img class="article-hero" {...hero} alt={post.title} fetchpriority="high" />}
 <div class="reading-grid"><div class="blog-post-body"><span id="introduction"></span><Fragment set:html={article} /></div><aside><details open><summary>In this article</summary><ul class="toc-list"><li><a href="#introduction">Introduction</a></li><Fragment set:html={post.toc} /></ul></details></aside></div>
