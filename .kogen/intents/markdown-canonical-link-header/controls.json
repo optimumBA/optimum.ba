@@ -1,0 +1,61 @@
+{
+ "correct": {
+  "files": {
+   "lib/agent-response.js": {
+    "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -26,7 +26,7 @@\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n   if (original.status === 200) headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n"
+   }
+  }
+ },
+ "wrong": [
+  {
+   "name": "canonical origin is hardcoded",
+   "scenario": "A Markdown response names the requested origin and path as canonical and keeps its headers",
+   "step": "And markdown-canonical-link-header: the Link header holds exactly these links in any order",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -26,7 +26,7 @@\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+  const links = `<https://optimum.ba${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n   if (original.status === 200) headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n"
+    }
+   }
+  },
+  {
+   "name": "canonical keeps the query string",
+   "scenario": "A Markdown response names the requested origin and path as canonical and keeps its headers",
+   "step": "And markdown-canonical-link-header: the Link header holds exactly these links in any order",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -26,7 +26,7 @@\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+  const links = `<${requestedUrl.href}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n   if (original.status === 200) headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n"
+    }
+   }
+  },
+  {
+   "name": "canonical only on Markdown responses",
+   "scenario": "An HTML response carries the canonical link and a missing page carries none",
+   "step": "And markdown-canonical-link-header: the Link header holds exactly these links in any order",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -26,8 +26,8 @@\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n-  if (original.status === 200) headers.set('Link', links);\n+  const links = `<${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+  if (original.status === 200) headers.set('Link', wantsMarkdown(request.headers.get('Accept')) ? `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", ${links}` : links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n   if (!wantsMarkdown(request.headers.get('Accept'))) return new Response(original.body, {status: original.status, statusText: original.statusText, headers});\n"
+    }
+   }
+  },
+  {
+   "name": "Link sent on non-200 responses",
+   "scenario": "An HTML response carries the canonical link and a missing page carries none",
+   "step": "And markdown-canonical-link-header: the response has no Link header",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -27,7 +27,7 @@\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n   const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n-  if (original.status === 200) headers.set('Link', links);\n+  headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n   if (!wantsMarkdown(request.headers.get('Accept'))) return new Response(original.body, {status: original.status, statusText: original.statusText, headers});\n"
+    }
+   }
+  },
+  {
+   "name": "canonical replaces the existing links",
+   "scenario": "The reported command passes and prints every link",
+   "step": "And markdown-canonical-link-header: the printed Link header holds exactly these links in any order",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -26,7 +26,7 @@\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\"`;\n   if (original.status === 200) headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n"
+    }
+   }
+  }
+ ]
+}
