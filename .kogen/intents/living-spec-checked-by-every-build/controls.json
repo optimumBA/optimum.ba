@@ -1,0 +1,14 @@
+{
+  "deferred": "The requested commit adds 13 files and more than 65536 bytes, beyond the 8-file and byte limits of one control implementation.",
+  "correct": {
+    "files": {
+      "spec/README.md": "# Living Specification\n\nThis directory holds the living behavioral specification for `optimum.ba`, executed on every Build by `sh spec/check.sh` via the built-in Node test runner, with no added dependencies.\n\n## Formal model\n\nThere is no Quint model for this repository: `optimum.ba` is a static company website and blog archive with stateless content negotiation and no server-side state machine or multi-step protocol.\n"
+    }
+  },
+  "unproven": [
+    { "scenario": "Every Build runs the spec check right after the build check", "needs": ".kogen/project.yaml" },
+    { "scenario": "The spec check fails on a broken promise", "needs": ".kogen/project.yaml" },
+    { "scenario": "The spec check passes after the posts change and covers every requirement", "needs": ".kogen/project.yaml" },
+    { "scenario": "The spec check rejects lost coverage or integrity", "needs": ".kogen/project.yaml" }
+  ]
+}
