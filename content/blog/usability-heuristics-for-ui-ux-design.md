@@ -5,6 +5,7 @@ author: "Oghogho Igbinomwanhia"
 role: "UI/UX Designer"
 reading_time: 5
 image: "/images/blog/usability_heuristics_for_ui_ux_design.png"
+description: "Jakob Nielsen's usability heuristics explained with practical UI/UX examples for evaluating interfaces and preventing user errors."
 draft: false
 ---
 

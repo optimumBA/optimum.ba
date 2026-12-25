@@ -5,6 +5,7 @@ author: "Almir Sarajčić"
 role: "Software Developer"
 reading_time: 10
 image: "/images/blog/maintaining_github_actions_workflows.png"
+description: "How to keep GitHub Actions workflows maintainable across repositories without duplicating CI YAML across Elixir projects."
 draft: false
 ---
 
@@ -151,3 +152,5 @@ end</pre>
 <div>If our approach to software development resonates with you and you're ready to kickstart your project, drop us an email at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>. Share your project requirements and budget, and we'll promptly conduct a review. We'll then schedule a call to dive deeper into your needs. Let's bring your vision to life!</div>
 <div>&nbsp;</div>
 <div><i>This was the first post from our <a href="/blog/elixir-devops-series">Elixir DevOps series</a>.</i></div>
+<div>&nbsp;</div>
+<div>Related reading: <a href="/blog/optimum-elixir-ci-with-github-actions/">Optimum Elixir CI with GitHub Actions</a> and <a href="/blog/feature-preview-pr-review-apps-on-fly-io/">Feature preview (PR review) apps on Fly.io</a>.</div>

@@ -5,6 +5,7 @@ author: "Almir Sarajčić"
 role: "Software Developer"
 reading_time: 15
 image: "/images/blog/optimum_elixir_ci_with_github_actions.png"
+description: "Practical Elixir and Phoenix CI setup on GitHub Actions: caching, formatting, static checks, test speed, and release verification."
 draft: false
 ---
 
@@ -229,3 +230,5 @@ end</pre>
 <div>Whether you're just testing out your idea with a proof-of-concept (PoC), building a minimum viable product (MVP), or want us to extend and refactor your app that's already serving your customers, I'm sure we can help you out. You can reach us at <a href="mailto:almir@optimum.ba">almir@optimum.ba</a>.</div>
 <div>&nbsp;</div>
 <div><i>This was a post from our <a href="/blog/elixir-devops-series">Elixir DevOps series</a>.</i></div>
+<div>&nbsp;</div>
+<div>Related reading: <a href="/blog/maintaining-github-actions-workflows/">Maintaining GitHub Actions workflows</a> and <a href="/blog/zero-downtime-deployments-with-fly-io/">Zero downtime deployments with Fly.io</a>.</div>

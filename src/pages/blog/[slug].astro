@@ -8,6 +8,7 @@ const {post} = Astro.props;
 const hero = post.image ? await imageAttributes(post.image, '(min-width: 1000px) 900px, 100vw') : null;
 const article = await articleImages(post.html);
 const posting = {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date.toISOString(), mainEntityOfPage: post.url,
+  ...(post.image && {image: new URL(post.image, Astro.site).href}),
   author: {'@type': 'Person', name: post.author, ...(post.author === 'Almir Sarajčić' && {'@id': 'https://almirsarajcic.com/#person'})},
   publisher: {'@type': 'Organization', '@id': site.organization['@id'], name: site.organization.legalName, url: site.organization.url}};
 ---

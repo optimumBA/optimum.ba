@@ -5,6 +5,7 @@ author: "Almir Sarajčić"
 role: "Software Developer"
 reading_time: 5
 image: "/images/blog/zero_downtime_deployments_with_fly_io.png"
+description: "How to eliminate deployment downtime on Fly.io by picking the right rollout strategy for Phoenix and web apps."
 draft: false
 ---
 
@@ -54,3 +55,5 @@ draft: false
 <div>Can't wait for this!</div>
 <div>&nbsp;</div>
 <div><i>This was a post from our <a href="/blog/elixir-devops-series">Elixir DevOps series</a>.</i></div>
+<div>&nbsp;</div>
+<div>Related reading: <a href="/blog/feature-preview-pr-review-apps-on-fly-io/">Feature preview (PR review) apps on Fly.io</a> and <a href="/blog/optimum-elixir-ci-with-github-actions/">Optimum Elixir CI with GitHub Actions</a>.</div>

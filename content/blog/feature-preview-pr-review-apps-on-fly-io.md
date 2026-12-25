@@ -5,6 +5,7 @@ author: "Almir Sarajčić"
 role: "Software Developer"
 reading_time: 20
 image: "/images/blog/feature_preview_pr_review_apps_on_fly_io.png"
+description: "How to spin up isolated pull-request preview apps on Fly.io so developers and non-technical teammates can test features before merge."
 draft: false
 ---
 
@@ -231,3 +232,5 @@ end</pre>
 <div>That is just one example of what it might take to enable preview apps in your organization. It could seem like unnecessary work, but think of it as an investment into higher productivity and quality of work down the line.</div>
 <div>&nbsp;</div>
 <div><i>This was a post from our <a href="/blog/elixir-devops-series">Elixir DevOps series</a>.</i></div>
+<div>&nbsp;</div>
+<div>Related reading: <a href="/blog/zero-downtime-deployments-with-fly-io/">Zero downtime deployments with Fly.io</a> and <a href="/blog/maintaining-github-actions-workflows/">Maintaining GitHub Actions workflows</a>.</div>

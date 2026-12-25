@@ -5,6 +5,7 @@ author: "Amos Kibet"
 role: "Software Developer"
 reading_time: 10
 image: "/images/blog/getting_started_with_ash_framework_in_elixir.png"
+description: "Introduction to Ash Framework for Elixir: core concepts, resource modeling, and how to get started in a Phoenix project."
 draft: false
 ---
 
@@ -199,3 +200,5 @@ Ash framework provides a powerful and flexible way to build Elixir applications.
 - [Phoenix Framework Guides](https://hexdocs.pm/phoenix/overview.html)
 
 Happy coding with Ash framework!
+
+Related reading: [Optimum Elixir CI with GitHub Actions](/blog/optimum-elixir-ci-with-github-actions/).
