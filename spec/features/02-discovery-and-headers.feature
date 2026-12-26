@@ -16,7 +16,7 @@ Feature: Discovery metadata, sitemap, headers, routes, and analytics privacy
   Scenario: Headers enforce security, MIME types, preview noindex, and immutable caching while _routes.json excludes static assets
     Given the site build outputs are present
     Then dist/_headers stays within 100 rules and enforces security, MIME types, preview noindex, and asset caching
-    And dist/_routes.json includes /* and excludes static and generated non-HTML asset patterns
+    And dist/_routes.json includes /*, routes Markdown twins to the middleware, and excludes other static asset patterns
 
   @DISC-4
   Scenario: Analytics loads once only on canonical HTTPS optimum.ba and strips query parameters

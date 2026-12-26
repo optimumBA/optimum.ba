@@ -10,7 +10,7 @@ Every public built HTML page (all `*.html` except `404.html`) emits exactly one 
 
 ## DISC-3: Security headers, MIME types, preview noindex, caching, and `_routes.json`
 
-`dist/_headers` stays within Cloudflare Pages' 100-rule limit and defines `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security`, `Content-Security-Policy` (`frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`, `default-src 'self'`, and no `*` or `'unsafe-inline'` in `script-src`), RSS and sitemap XML `Content-Type`s, `text/markdown; charset=utf-8` for `/*.md`, `text/plain; charset=utf-8` for `/llms.txt`, `X-Robots-Tag: noindex` for `pages.dev` preview hosts and `/404.html`, and immutable caching for `/_astro/*` and `/fonts/*.woff2`. `dist/_routes.json` includes `/*` while excluding static asset patterns.
+`dist/_headers` stays within Cloudflare Pages' 100-rule limit and defines `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security`, `Content-Security-Policy` (`frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`, `default-src 'self'`, and no `*` or `'unsafe-inline'` in `script-src`), RSS and sitemap XML `Content-Type`s, `text/markdown; charset=utf-8` for `/*.md`, `text/plain; charset=utf-8` for `/llms.txt`, `X-Robots-Tag: noindex` for `pages.dev` preview hosts and `/404.html`, and immutable caching for `/_astro/*` and `/fonts/*.woff2`. `dist/_routes.json` includes `/*` while excluding static asset patterns; it does not exclude `/*.md`, so direct Markdown twin requests reach the middleware.
 
 ## DISC-4: Analytics host gating and query stripping
 

@@ -1,0 +1,74 @@
+{
+ "correct": {
+  "files": {
+   "lib/agent-response.js": {
+    "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -11,6 +11,18 @@\n   return markdown > 0 && markdown >= html;\n }\n \n+const siteLinks = origin => `<${origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+\n+// A directly requested Markdown twin names the HTML page it represents.\n+function markdownTwin(request, original, contentType) {\n+  const {origin, pathname} = new URL(request.url);\n+  if (original.status !== 200 || !pathname.endsWith('.md') || !contentType.includes('text/markdown')) return original;\n+  const canonicalPath = pathname === '/index.md' ? '/' : `${pathname.slice(0, -'.md'.length)}/`;\n+  const headers = new Headers(original.headers);\n+  headers.set('Link', `<${origin}${canonicalPath}>; rel=\"canonical\", ${siteLinks(origin)}`);\n+  return new Response(original.body, {status: original.status, statusText: original.statusText, headers});\n+}\n+\n export async function agentContent(context) {\n   const request = context.request;\n   const downstreamHeaders = new Headers(request.headers);\n@@ -18,15 +30,16 @@\n     for (const name of ['If-None-Match', 'If-Modified-Since', 'Range', 'If-Range']) downstreamHeaders.delete(name);\n   }\n   const original = await context.next(new Request(request, {headers: downstreamHeaders}));\n-  const isPage = (original.headers.get('Content-Type') || '').includes('text/html');\n-  if (!['GET', 'HEAD'].includes(request.method) || !isPage) return original;\n+  const contentType = original.headers.get('Content-Type') || '';\n+  if (!['GET', 'HEAD'].includes(request.method)) return original;\n+  if (!contentType.includes('text/html')) return markdownTwin(request, original, contentType);\n   const headers = new Headers(original.headers);\n   const vary = new Set((headers.get('Vary') || '').split(',').map(s => s.trim()).filter(Boolean));\n   if (![...vary].some(s => s.toLowerCase() === 'accept')) vary.add('Accept');\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", <${requestedUrl.origin}/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <${requestedUrl.origin}/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"`;\n+  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", ${siteLinks(requestedUrl.origin)}`;\n   if (original.status === 200) headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n"
+   },
+   "scripts/build-agent-content.py": {
+    "patch": "--- a/scripts/build-agent-content.py\n+++ b/scripts/build-agent-content.py\n@@ -86,4 +86,4 @@\n         tree.write(sitemap,encoding='utf-8',xml_declaration=True)\n # Keep non-page assets on the static delivery route. phx.tools owns its existing all-route middleware.\n if config['origin'] != 'https://phx.tools':\n-    (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':['/_astro/*','/agent-content/*','/brand/*','/images/*','/fonts/*','/*.md','/*.txt','/*.xml','/*.js','/*.css','/*.png','/*.svg','/*.ico','/*.pdf','/*.woff2','/*.json']})+'\\n')\n+    (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':['/_astro/*','/agent-content/*','/brand/*','/images/*','/fonts/*','/*.txt','/*.xml','/*.js','/*.css','/*.png','/*.svg','/*.ico','/*.pdf','/*.woff2','/*.json']})+'\\n')\n"
+   }
+  }
+ },
+ "wrong": [
+  {
+   "name": "twin requests still bypass the middleware",
+   "scenario": "A direct twin request names its page as canonical",
+   "step": "Then markdown-twin-canonical-link: the Link header names \"<canonical>\" as the only canonical link",
+   "files": {
+    "scripts/build-agent-content.py": {
+     "patch": "--- a/scripts/build-agent-content.py\n+++ b/scripts/build-agent-content.py\n@@ -86,4 +86,4 @@\n         tree.write(sitemap,encoding='utf-8',xml_declaration=True)\n # Keep non-page assets on the static delivery route. phx.tools owns its existing all-route middleware.\n if config['origin'] != 'https://phx.tools':\n-    (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':['/_astro/*','/agent-content/*','/brand/*','/images/*','/fonts/*','/*.txt','/*.xml','/*.js','/*.css','/*.png','/*.svg','/*.ico','/*.pdf','/*.woff2','/*.json']})+'\\n')\n+    (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':['/_astro/*','/agent-content/*','/brand/*','/images/*','/fonts/*','/*.md','/*.txt','/*.xml','/*.js','/*.css','/*.png','/*.svg','/*.ico','/*.pdf','/*.woff2','/*.json']})+'\\n')\n"
+    }
+   }
+  },
+  {
+   "name": "canonical lacks the trailing slash of the page URL",
+   "scenario": "A direct twin request names its page as canonical",
+   "step": "Then markdown-twin-canonical-link: the Link header names \"<canonical>\" as the only canonical link",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -17,7 +17,7 @@\n function markdownTwin(request, original, contentType) {\n   const {origin, pathname} = new URL(request.url);\n   if (original.status !== 200 || !pathname.endsWith('.md') || !contentType.includes('text/markdown')) return original;\n-  const canonicalPath = pathname === '/index.md' ? '/' : `${pathname.slice(0, -'.md'.length)}/`;\n+  const canonicalPath = pathname === '/index.md' ? '/' : pathname.slice(0, -'.md'.length);\n   const headers = new Headers(original.headers);\n   headers.set('Link', `<${origin}${canonicalPath}>; rel=\"canonical\", ${siteLinks(origin)}`);\n   return new Response(original.body, {status: original.status, statusText: original.statusText, headers});\n"
+    }
+   }
+  },
+  {
+   "name": "index twin does not map to the site root",
+   "scenario": "A direct twin request names its page as canonical",
+   "step": "Then markdown-twin-canonical-link: the Link header names \"<canonical>\" as the only canonical link",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -17,7 +17,7 @@\n function markdownTwin(request, original, contentType) {\n   const {origin, pathname} = new URL(request.url);\n   if (original.status !== 200 || !pathname.endsWith('.md') || !contentType.includes('text/markdown')) return original;\n-  const canonicalPath = pathname === '/index.md' ? '/' : `${pathname.slice(0, -'.md'.length)}/`;\n+  const canonicalPath = `${pathname.slice(0, -'.md'.length)}/`;\n   const headers = new Headers(original.headers);\n   headers.set('Link', `<${origin}${canonicalPath}>; rel=\"canonical\", ${siteLinks(origin)}`);\n   return new Response(original.body, {status: original.status, statusText: original.statusText, headers});\n"
+    }
+   }
+  },
+  {
+   "name": "non-200 twin responses also get the link",
+   "scenario": "Only a 200 GET or HEAD twin response gets a Link header",
+   "step": "Then markdown-twin-canonical-link: only these responses carry a Link header",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -16,7 +16,7 @@\n // A directly requested Markdown twin names the HTML page it represents.\n function markdownTwin(request, original, contentType) {\n   const {origin, pathname} = new URL(request.url);\n-  if (original.status !== 200 || !pathname.endsWith('.md') || !contentType.includes('text/markdown')) return original;\n+  if (!pathname.endsWith('.md') || !contentType.includes('text/markdown')) return original;\n   const canonicalPath = pathname === '/index.md' ? '/' : `${pathname.slice(0, -'.md'.length)}/`;\n   const headers = new Headers(original.headers);\n   headers.set('Link', `<${origin}${canonicalPath}>; rel=\"canonical\", ${siteLinks(origin)}`);\n"
+    }
+   }
+  },
+  {
+   "name": "non-GET twin requests also get the link",
+   "scenario": "Only a 200 GET or HEAD twin response gets a Link header",
+   "step": "Then markdown-twin-canonical-link: only these responses carry a Link header",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -31,7 +31,7 @@\n   }\n   const original = await context.next(new Request(request, {headers: downstreamHeaders}));\n   const contentType = original.headers.get('Content-Type') || '';\n-  if (!['GET', 'HEAD'].includes(request.method)) return original;\n+  if (!['GET', 'HEAD'].includes(request.method) && contentType.includes('text/html')) return original;\n   if (!contentType.includes('text/html')) return markdownTwin(request, original, contentType);\n   const headers = new Headers(original.headers);\n   const vary = new Set((headers.get('Vary') || '').split(',').map(s => s.trim()).filter(Boolean));\n"
+    }
+   }
+  },
+  {
+   "name": "page responses lose the alternate link",
+   "scenario": "The request's acceptance commands exit 0",
+   "step": "Then markdown-twin-canonical-link: the test run passes with at least one test",
+   "files": {
+    "lib/agent-response.js": {
+     "patch": "--- a/lib/agent-response.js\n+++ b/lib/agent-response.js\n@@ -39,7 +39,7 @@\n   headers.set('Vary', [...vary].join(', '));\n   const requestedUrl = new URL(request.url);\n   const markdownPath = requestedUrl.pathname === '/' ? '/index.md' : requestedUrl.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '') + '.md';\n-  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", <${requestedUrl.origin}${markdownPath}>; rel=\"alternate\"; type=\"text/markdown\", ${siteLinks(requestedUrl.origin)}`;\n+  const links = `<${requestedUrl.origin}${requestedUrl.pathname}>; rel=\"canonical\", ${siteLinks(requestedUrl.origin)}`;\n   if (original.status === 200) headers.set('Link', links);\n   // Shared caches must not reuse an HTML entity for the Markdown request or vice versa.\n   headers.set('Cache-Control', 'private, no-cache');\n"
+    }
+   }
+  }
+ ]
+}

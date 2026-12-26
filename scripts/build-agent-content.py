@@ -86,4 +86,4 @@ if sitemap.exists():
         tree.write(sitemap,encoding='utf-8',xml_declaration=True)
 # Keep non-page assets on the static delivery route. phx.tools owns its existing all-route middleware.
 if config['origin'] != 'https://phx.tools':
-    (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':['/_astro/*','/agent-content/*','/brand/*','/images/*','/fonts/*','/*.md','/*.txt','/*.xml','/*.js','/*.css','/*.png','/*.svg','/*.ico','/*.pdf','/*.woff2','/*.json']})+'\n')
+    (dist/'_routes.json').write_text(json.dumps({'version':1,'include':['/*'],'exclude':['/_astro/*','/agent-content/*','/brand/*','/images/*','/fonts/*','/*.txt','/*.xml','/*.js','/*.css','/*.png','/*.svg','/*.ico','/*.pdf','/*.woff2','/*.json']})+'\n')

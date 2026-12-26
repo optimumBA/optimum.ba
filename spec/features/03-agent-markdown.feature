@@ -17,6 +17,7 @@ Feature: Generated Markdown twins and Pages content negotiation
     When the Pages middleware handles 200 HTML, GET and HEAD Markdown, non-GET, and non-HTML requests
     Then 200 HTML and Markdown responses carry Vary Accept, Cache-Control, and canonical plus discovery Link headers
     And Markdown responses strip downstream conditional headers and HTML validators, return empty HEAD bodies, and pass through non-HTML or non-GET requests
+    And direct 200 GET and HEAD Markdown twin responses name their page as canonical while other twin responses carry no Link
 
   @AGNT-4
   Scenario: Pages middleware returns 404 and 503 Markdown failure responses cleanly

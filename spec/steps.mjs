@@ -537,12 +537,13 @@ defineStep('dist/_headers stays within 100 rules and enforces security, MIME typ
   assert.doesNotMatch(/script-src ([^;]*)/.exec(csp)?.[1] || '', /\*|'unsafe-inline'/, 'CSP script-src is open');
 });
 
-defineStep('dist/_routes.json includes /* and excludes static and generated non-HTML asset patterns', (world) => {
+defineStep('dist/_routes.json includes /*, routes Markdown twins to the middleware, and excludes other static asset patterns', (world) => {
   const routes = readJson(world, 'dist/_routes.json');
   assert.deepEqual(routes.include, ['/*']);
-  for (const pat of ['/_astro/*', '/agent-content/*', '/brand/*', '/images/*', '/fonts/*', '/*.md', '/*.txt', '/*.xml', '/*.js', '/*.css']) {
+  for (const pat of ['/_astro/*', '/agent-content/*', '/brand/*', '/images/*', '/fonts/*', '/*.txt', '/*.xml', '/*.js', '/*.css']) {
     assert.ok(routes.exclude.includes(pat), `dist/_routes.json missing exclude ${pat}`);
   }
+  assert.ok(!routes.exclude.includes('/*.md'), 'dist/_routes.json must not exclude /*.md');
 });
 
 defineStep('homepage and blog pages load /js/analytics.js while information pages omit it', (world) => {
@@ -840,6 +841,34 @@ defineStep('Markdown responses strip downstream conditional headers and HTML val
   assert.equal(world.postPass.headers.get('Link'), null);
   assert.equal(world.assetPass.headers.get('X-Pass'), '1');
   assert.equal(world.assetPass.headers.get('Content-Type'), 'application/xml');
+});
+
+defineStep('direct 200 GET and HEAD Markdown twin responses name their page as canonical while other twin responses carry no Link', async () => {
+  const serve = (url, method, status) =>
+    middlewareRequest({
+      request: new Request(url, { method }),
+      next: async () =>
+        new Response(method === 'HEAD' ? null : '# Twin\n', {
+          status,
+          headers: { 'Content-Type': 'text/markdown; charset=utf-8', ETag: '"twin"' },
+        }),
+      env: { ASSETS: { fetch: async () => new Response('', { status: 404 }) } },
+    });
+
+  for (const [method, url, status, link] of [
+    ['GET', 'https://optimum.ba/index.md', 200, '<https://optimum.ba/>; rel="canonical"'],
+    ['GET', 'https://optimum.ba/blog.md?ref=feed', 200, '<https://optimum.ba/blog/>; rel="canonical"'],
+    ['HEAD', 'https://optimum.ba/blog/example.md', 200, '<https://optimum.ba/blog/example/>; rel="canonical"'],
+    ['GET', 'https://optimum.ba/blog/example.md', 404, null],
+    ['POST', 'https://optimum.ba/blog.md', 200, null],
+  ]) {
+    const res = await serve(url, method, status);
+    assert.equal(res.status, status, `${method} ${url}`);
+    assert.equal(res.headers.get('Link'), link, `${method} ${url}`);
+    assert.equal(res.headers.get('Content-Type'), 'text/markdown; charset=utf-8');
+    assert.equal(res.headers.get('ETag'), '"twin"');
+    assert.equal(await res.text(), method === 'HEAD' ? '' : '# Twin\n');
+  }
 });
 
 defineStep('the Pages middleware handles 404 HTML and missing or non-Markdown backing asset responses', async (world) => {
